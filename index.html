@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Meet the Builders</title>
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    :root {
+      --bg: #f5f7fc;
+      --surface: #ffffff;
+      --card-bg: #ffffff;
+      --text-primary: #0b1a2e;
+      --text-secondary: #3a4c62;
+      --accent: #2a7de1;
+      --accent-soft: #e8f1ff;
+      --green: #0f9d58;
+      --green-bg: #e6f7ef;
+      --danger: #d93025;
+      --border: #e2e8f0;
+      --shadow-sm: 0 6px 18px rgba(0,0,0,0.04), 0 1px 4px rgba(0,0,0,0.03);
+      --shadow-md: 0 14px 32px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.02);
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --transition: all 0.2s ease;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.4;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.8rem 1.2rem;
+    }
+    .header-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #1b2f4c, #2a7de1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 0.95rem;
+      border: none;
+      background: none;
+      padding: 0.5rem 0.2rem;
+      border-radius: 30px;
+      transition: var(--transition);
+    }
+    .nav-link.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.5rem 1rem;
+    }
+    .member-count {
+      background: #0b1a2e;
+      color: white;
+      border-radius: 40px;
+      padding: 0.35rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1rem;
+    }
+    .page-section {
+      display: none;
+    }
+    .page-section.active {
+      display: block;
+    }
+    .hero, .join-section, .members-section {
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.5rem;
+    }
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.8rem;
+      font-weight: 500;
+    }
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+    }
+    .btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 4px 12px rgba(42,125,225,0.2);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      box-shadow: none;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      padding: 1.8rem;
+      margin: 1.2rem 0;
+      transition: var(--transition);
+    }
+    .join-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 2rem 1.5rem;
+    }
+    .form-group {
+      margin-bottom: 1.4rem;
+    }
+    .form-label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+    input[type="text"], input[type="file"] {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      font-size: 1rem;
+      background: #fafcff;
+      outline: none;
+      transition: var(--transition);
+    }
+    input[type="text"]:focus {
+      border-color: var(--accent);
+      background: white;
+    }
+    .file-upload-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .file-preview {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent-soft);
+      background: #eef2f6;
+      display: none;
+    }
+    .status-badge {
+      background: var(--green-bg);
+      color: var(--green);
+      font-weight: 600;
+      padding: 0.3rem 0.9rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      display: inline-block;
+    }
+    .view-count {
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: #f1f5f9;
+      border-radius: 30px;
+      padding: 0.3rem 0.8rem;
+      font-size: 0.8rem;
+    }
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+      margin-top: 1.8rem;
+    }
+    @media (min-width: 640px) {
+      .member-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    @media (min-width: 800px) {
+      .member-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .member-card {
+      background: var(--card-bg);
+      border-radius: 22px;
+      box-shadow: var(--shadow-sm);
+      padding: 1.2rem 0.8rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid #edf2f7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .member-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .member-card img {
+      width: 85px;
+      height: 85px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 0.8rem;
+      border: 3px solid #e9f0f8;
+    }
+    .member-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+      word-break: break-word;
+      color: var(--text-primary);
+    }
+    .member-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      background: white;
+      border-radius: var(--radius-lg);
+    }
+    .loading-spinner {
+      display: flex;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid #dbe4ef;
+      border-top: 4px solid var(--accent);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .error-message {
+      background: #fee9e7;
+      color: #b3261e;
+      padding: 1rem;
+      border-radius: 16px;
+      margin: 1rem 0;
+    }
+    .success-message {
+      background: #e6f7ef;
+      color: #0f9d58;
+      padding: 1rem;
+      border-radius: 16px;
+      margin: 1rem 0;
+    }
+    .maker-footer {
+      text-align: center;
+      margin: 2.5rem 0;
+      padding: 2rem 1rem;
+      background: white;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+    .whatsapp-btn {
+      background: #25D366;
+      color: white;
+      padding: 0.7rem 1.6rem;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 0.8rem;
+    }
+    .profile-modal {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.8rem;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+    }
+    .profile-modal img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 50;
+      backdrop-filter: blur(3px);
+    }
+    .steps-list {
+      list-style: none;
+      counter-reset: step;
+    }
+    .steps-list li {
+      counter-increment: step;
+      margin-bottom: 1rem;
+      font-weight: 500;
+      display: flex;
+      gap: 0.8rem;
+    }
+    .steps-list li::before {
+      content: counter(step);
+      background: var(--accent);
+      color: white;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+    .error-banner {
+      background: #fef2f2;
+      color: #b91c1c;
+      padding: 1rem;
+      border-radius: 16px;
+      margin: 1rem 0;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <!-- header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="logo">Meet the Builders</div>
+      <nav class="nav-links">
+        <button class="nav-link active" data-page="home">Home</button>
+        <button class="nav-link" data-page="members">Members</button>
+        <button class="nav-link" data-page="join">Join Us</button>
+        <span class="member-count" id="headerMemberCount">👥 0 Members</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME SECTION -->
+    <section id="homePage" class="page-section active">
+      <div class="hero">
+        <h1 class="hero-title">Meet the Builders</h1>
+        <p class="hero-subtitle">Get to know the people learning, building and growing together.</p>
+        <p style="max-width: 600px; margin-bottom: 1.5rem; color: var(--text-secondary);">We are building a community where people interested in becoming developers can learn, create real projects, solve problems and grow together.</p>
+        <div class="cta-group">
+          <button class="btn" id="homeMeetBtn"><i class="fas fa-users"></i> Meet the Members</button>
+          <button class="btn btn-outline" id="homeInterestBtn"><i class="fas fa-hand-sparkles"></i> I'm Interested</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMBERS SECTION -->
+    <section id="membersPage" class="page-section">
+      <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Our Builders</h2>
+      <div id="membersListContainer">
+        <div class="loading-spinner" id="membersLoading"><div class="spinner"></div></div>
+        <div id="emptyMembers" class="empty-state" style="display:none;">
+          <p style="font-size: 1.3rem; font-weight: 600;">No builders have joined yet.</p>
+          <p style="margin: 0.5rem 0 1.5rem;">Be the first to introduce yourself.</p>
+          <button class="btn" id="emptyInterestBtn">I'm Interested</button>
+        </div>
+        <div class="member-grid" id="memberGrid"></div>
+      </div>
+    </section>
+
+    <!-- JOIN SECTION -->
+    <section id="joinPage" class="page-section">
+      <div class="join-section">
+        <h2 style="font-size: 2rem;">How to join</h2>
+        <ol class="steps-list" style="margin: 1.5rem 0;">
+          <li>Introduce yourself — Upload your picture and enter your name.</li>
+          <li>Show your interest — Click "I am interested."</li>
+          <li>Meet the community — Your profile becomes visible.</li>
+          <li>Connect and build — Get to know the team.</li>
+        </ol>
+        <div class="join-card">
+          <h3 style="margin-bottom: 1.5rem;">Register as a Builder</h3>
+          <div id="firebaseConfigError" class="error-banner" style="display: none;">Firebase is not configured. Add your Firebase configuration to connect the application.</div>
+          <div class="form-group">
+            <label class="form-label">📸 Profile picture</label>
+            <input type="file" id="profilePicInput" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+            <img id="profilePicPreview" class="file-preview" alt="preview">
+            <div id="imageError" style="color: var(--danger); font-size:0.85rem; margin-top:0.5rem;"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Full name</label>
+            <input type="text" id="fullNameInput" placeholder="e.g. adam smit Ola" maxlength="60">
+            <div id="nameError" style="color: var(--danger); font-size:0.85rem; margin-top:0.5rem;"></div>
+          </div>
+          <button class="btn" id="submitJoinBtn" style="width:100%; justify-content:center;"><i class="fas fa-check-circle"></i> I am interested</button>
+          <div id="registrationMessage" style="margin-top:1rem;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community maker -->
+    <div class="maker-footer">
+      <p style="font-weight: 600;">Made by Daniel Olamide Olanrewaju</p>
+      <a class="whatsapp-btn" href="https://wa.me/2347045891162" target="_blank"><i class="fab fa-whatsapp"></i> Contact Daniel on WhatsApp</a>
+    </div>
+  </main>
+
+  <!-- Profile Modal -->
+  <div id="profileModalBackdrop" class="modal-backdrop" style="display: none;">
+    <div class="profile-modal">
+      <img id="modalProfilePic" src="" alt="Profile">
+      <h2 id="modalName" style="margin-bottom: 0.5rem;"></h2>
+      <div style="display: flex; gap: 0.6rem; justify-content: center; align-items: center;">
+        <span class="status-badge">🟢 I am interested</span>
+        <span class="view-count" id="modalViews">👁️ 0 views</span>
+      </div>
+      <p id="modalJoined" style="margin-top: 0.8rem; color: var(--text-secondary);"></p>
+      <button class="btn btn-outline" id="closeModalBtn" style="margin-top: 1.5rem;">Close</button>
+    </div>
+  </div>
+
+  <script type="module">
+    // Firebase configuration – YOUR PROVIDED CONFIG
+    const firebaseConfig = {
+      apiKey: "AIzaSyBb4JlmcWlXyR1h-UE_4hXw9StFLoXz5cc",
+      authDomain: "mark-3b013.firebaseapp.com",
+      databaseURL: "https://mark-3b013-default-rtdb.firebaseio.com",
+      projectId: "mark-3b013",
+      storageBucket: "mark-3b013.firebasestorage.app",
+      messagingSenderId: "912636606904",
+      appId: "1:912636606904:web:4b6526e95b9f718472374d",
+      measurementId: "G-YNB7SVDQH2"
+    };
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+    import { getDatabase, ref, onValue, push, update, runTransaction } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
+
+    let app, db;
+    let firebaseConfigured = true;
+
+    try {
+      app = initializeApp(firebaseConfig);
+      db = getDatabase(app);
+    } catch (e) {
+      firebaseConfigured = false;
+      document.getElementById('firebaseConfigError').style.display = 'block';
+      console.warn("Firebase config missing");
+    }
+
+    // DOM elements
+    const navLinks = document.querySelectorAll('.nav-link');
+    const pages = {
+      home: document.getElementById('homePage'),
+      members: document.getElementById('membersPage'),
+      join: document.getElementById('joinPage')
+    };
+    const headerCount = document.getElementById('headerMemberCount');
+    const memberGrid = document.getElementById('memberGrid');
+    const membersLoading = document.getElementById('membersLoading');
+    const emptyMembers = document.getElementById('emptyMembers');
+    const profilePicInput = document.getElementById('profilePicInput');
+    const profilePicPreview = document.getElementById('profilePicPreview');
+    const fullNameInput = document.getElementById('fullNameInput');
+    const submitJoinBtn = document.getElementById('submitJoinBtn');
+    const registrationMessage = document.getElementById('registrationMessage');
+    const modalBackdrop = document.getElementById('profileModalBackdrop');
+    
+    let membersListener = null;
+    let uploading = false;
+
+    // Navigation
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        const page = link.dataset.page;
+        switchPage(page);
+      });
+    });
+    document.getElementById('homeMeetBtn').addEventListener('click', () => switchPage('members'));
+    document.getElementById('homeInterestBtn').addEventListener('click', () => switchPage('join'));
+    document.getElementById('emptyInterestBtn').addEventListener('click', () => switchPage('join'));
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+
+    function switchPage(pageName) {
+      Object.values(pages).forEach(p => p.classList.remove('active'));
+      pages[pageName].classList.add('active');
+      navLinks.forEach(l => l.classList.remove('active'));
+      document.querySelector(`.nav-link[data-page="${pageName}"]`).classList.add('active');
+    }
+
+    // Real-time member count
+    function updateHeaderCount(count) {
+      headerCount.textContent = `👥 ${count} Members`;
+    }
+
+    // Load members realtime
+    function loadMembers() {
+      if (!firebaseConfigured) return;
+      if (membersListener) membersListener();
+      
+      membersLoading.style.display = 'flex';
+      const membersRef = ref(db, 'members');
+      membersListener = onValue(membersRef, (snapshot) => {
+        membersLoading.style.display = 'none';
+        const data = snapshot.val();
+        const membersArray = data ? Object.entries(data).map(([id, val]) => ({ id, ...val })) : [];
+        updateHeaderCount(membersArray.length);
+        renderMembers(membersArray);
+      }, (error) => {
+        membersLoading.style.display = 'none';
+        console.error("Members listener error", error);
+        emptyMembers.innerHTML = "<p>Could not load members.</p>";
+      });
+    }
+
+    function renderMembers(members) {
+      memberGrid.innerHTML = '';
+      if (!members.length) {
+        emptyMembers.style.display = 'block';
+        memberGrid.style.display = 'none';
+        return;
+      }
+      emptyMembers.style.display = 'none';
+      memberGrid.style.display = 'grid';
+      
+      members.forEach(member => {
+        const card = document.createElement('div');
+        card.className = 'member-card';
+        card.setAttribute('data-id', member.id);
+        const img = document.createElement('img');
+        img.src = member.photoUrl || 'https://via.placeholder.com/150/2a7de1/ffffff?text=Builder';
+        img.alt = member.name || 'Member';
+        img.loading = 'lazy';
+        const nameDiv = document.createElement('div');
+        nameDiv.className = 'member-name';
+        nameDiv.textContent = member.name || 'Unknown';
+        const metaDiv = document.createElement('div');
+        metaDiv.className = 'member-meta';
+        metaDiv.innerHTML = `<span class="status-badge">🟢 I am interested</span>
+                             <span class="view-count">👁️ ${member.views || 0} views</span>`;
+        card.appendChild(img);
+        card.appendChild(nameDiv);
+        card.appendChild(metaDiv);
+        card.addEventListener('click', () => openProfile(member));
+        memberGrid.appendChild(card);
+      });
+    }
+
+    // Open profile modal and increment view
+    function openProfile(member) {
+      if (!member.id) return;
+      document.getElementById('modalProfilePic').src = member.photoUrl || 'https://via.placeholder.com/300';
+      document.getElementById('modalName').textContent = member.name || 'Member';
+      document.getElementById('modalViews').textContent = `👁️ ${member.views || 0} views`;
+      document.getElementById('modalJoined').textContent = `Joined ${new Date(member.joinedAt).toLocaleDateString() || 'recently'}`;
+      modalBackdrop.style.display = 'flex';
+
+      // Increment view with transaction (safe atomic)
+      const memberRef = ref(db, `members/${member.id}/views`);
+      runTransaction(memberRef, (currentViews) => {
+        return (currentViews || 0) + 1;
+      }).catch(err => console.warn('View increment failed', err));
+    }
+
+    function closeModal() {
+      modalBackdrop.style.display = 'none';
+    }
+
+    // Image validation and convert to base64
+    function validateImage(file) {
+      if (!file) return 'Please choose a profile picture.';
+      const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
+      if (!validTypes.includes(file.type)) {
+        return 'Only JPG, PNG or WebP images are allowed.';
+      }
+      if (file.size > 2 * 1024 * 1024) {
+        return 'Image size must be less than 2MB.';
+      }
+      return '';
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    profilePicInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const error = validateImage(file);
+      document.getElementById('imageError').textContent = error;
+      if (!error) {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          profilePicPreview.src = ev.target.result;
+          profilePicPreview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      } else {
+        profilePicPreview.style.display = 'none';
+      }
+    });
+
+    // Submit registration
+    submitJoinBtn.addEventListener('click', async () => {
+      if (!firebaseConfigured) {
+        registrationMessage.innerHTML = '<div class="error-message">Firebase is not configured.</div>';
+        return;
+      }
+      if (uploading) return;
+
+      const name = fullNameInput.value.trim();
+      const file = profilePicInput.files[0];
+      const nameErr = name ? '' : 'Please enter your full name.';
+      const imgErr = validateImage(file);
+      document.getElementById('nameError').textContent = nameErr;
+      document.getElementById('imageError').textContent = imgErr;
+
+      if (nameErr || imgErr) return;
+      if (name.length > 60) {
+        document.getElementById('nameError').textContent = 'Name must be under 60 characters.';
+        return;
+      }
+
+      uploading = true;
+      submitJoinBtn.disabled = true;
+      registrationMessage.innerHTML = '<div class="loading-spinner"><div class="spinner"></div></div>';
+
+      try {
+        // Convert image to base64
+        const photoBase64 = await fileToBase64(file);
+
+        // Save member with base64 photo in Realtime Database
+        const membersRef = ref(db, 'members');
+        const newMemberRef = push(membersRef);
+        const memberId = newMemberRef.key;
+        const memberData = {
+          name: name,
+          photoUrl: photoBase64, // base64 string stored directly
+          interest: "I am interested",
+          views: 0,
+          joinedAt: new Date().toISOString()
+        };
+        await update(newMemberRef, memberData);
+
+        registrationMessage.innerHTML = '<div class="success-message">✅ You are now a builder! Welcome.</div>';
+        fullNameInput.value = '';
+        profilePicInput.value = '';
+        profilePicPreview.style.display = 'none';
+        switchPage('members');
+      } catch (error) {
+        console.error(error);
+        registrationMessage.innerHTML = '<div class="error-message">We couldn\'t complete your registration. Please try again.</div>';
+      } finally {
+        uploading = false;
+        submitJoinBtn.disabled = false;
+      }
+    });
+
+    // Firebase config check
+    if (firebaseConfigured) {
+      loadMembers();
+    } else {
+      updateHeaderCount(0);
+      membersLoading.style.display = 'none';
+      emptyMembers.style.display = 'block';
+    }
+
+    // Close modal on backdrop click
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+  </script>
+</body>
+</html>
